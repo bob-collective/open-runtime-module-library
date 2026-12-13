@@ -1,0 +1,6 @@
+[build]
+# reuse a shared toolchain wrapper so CI can cache incremental artifacts
+rustc-wrapper = ".cargo/w.sh"
+
+[net]
+git-fetch-with-cli = true
