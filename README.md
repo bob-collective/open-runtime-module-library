@@ -71,6 +71,20 @@ Checkout [orml-workshop](https://github.com/xlc/orml-workshop) for example usage
 - `make test`
 	- Run tests.
 
+The `dev-*` targets copy `Cargo.dev.toml` to `Cargo.toml` first (see below), so they can be
+used straight from a fresh checkout. These are the ones CI uses:
+
+- `make dev-format`
+	- Copy `Cargo.toml`, then format the code with `cargo fmt --all`.
+- `make dev-format-check`
+	- Copy `Cargo.toml`, then check formatting without modifying any file.
+- `make dev-check`
+	- Copy `Cargo.toml`, then run `make check`.
+- `make dev-check-tests`
+	- Copy `Cargo.toml`, then run `cargo check --tests --all`, plus the weight-meter and bencher test crates with `--features=bench`.
+- `make dev-test`
+	- Copy `Cargo.toml`, then run `cargo test --all --features=runtime-benchmarks`, plus the weight-meter and bencher test crates with `--features=bench`.
+
 ### `Cargo.toml`
 
 ORML use `Cargo.dev.toml` to avoid workspace conflicts with project cargo config. To use cargo commands in ORML workspace, create `Cargo.toml` by running
